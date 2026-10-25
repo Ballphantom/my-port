@@ -4,284 +4,483 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ballphantom</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Ballphantom's Journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Background Animated Elements -->
-    <div class="bg-animation">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
+    <!-- Icon sprite -->
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M2 4a2 2 0 012-2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 .5V6l8 4.5L20 6V4.5L12 9 4 4.5z" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M6.62 10.79a15.534 15.534 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.56 0 1 .44 1 1V21c0 .56-.44 1-1 1C10.07 22 2 13.93 2 4c0-.56.44-1 1-1h3.5c.56 0 1 .44 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </symbol>
+        <symbol id="i-line" viewBox="0 0 48 48">
+            <path fill="#00c300"
+                d="M12.5,42h23c3.59,0,6.5-2.91,6.5-6.5v-23C42,8.91,39.09,6,35.5,6h-23C8.91,6,6,8.91,6,12.5v23C6,39.09,8.91,42,12.5,42z" />
+            <path fill="#fff"
+                d="M37.113,22.417c0-5.865-5.88-10.637-13.107-10.637s-13.108,4.772-13.108,10.637c0,5.258,4.663,9.662,10.962,10.495c0.427,0.092,1.008,0.282,1.155,0.646c0.132,0.331,0.086,0.85,0.042,1.185c0,0-0.153,0.925-0.187,1.122c-0.057,0.331-0.263,1.296,1.135,0.707c1.399-0.589,7.548-4.445,10.298-7.611h-0.001C36.203,26.879,37.113,24.764,37.113,22.417z M18.875,25.907h-2.604c-0.379,0-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687c0.379,0,0.687,0.308,0.687,0.687v4.521h1.917c0.379,0,0.687,0.308,0.687,0.687C19.562,25.598,19.254,25.907,18.875,25.907z M21.568,25.219c0,0.379-0.308,0.688-0.687,0.688s-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687s0.687,0.308,0.687,0.687V25.219z M27.838,25.219c0,0.297-0.188,0.559-0.47,0.652c-0.071,0.024-0.145,0.036-0.218,0.036c-0.215,0-0.42-0.103-0.549-0.275l-2.669-3.635v3.222c0,0.379-0.308,0.688-0.688,0.688c-0.379,0-0.688-0.308-0.688-0.688V20.01c0-0.296,0.189-0.558,0.47-0.652c0.071-0.024,0.144-0.035,0.218-0.035c0.214,0,0.42,0.103,0.549,0.275l2.67,3.635V20.01c0-0.379,0.309-0.687,0.688-0.687c0.379,0,0.687,0.308,0.687,0.687V25.219z M32.052,21.927c0.379,0,0.688,0.308,0.688,0.688c0,0.379-0.308,0.687-0.688,0.687h-1.917v1.23h1.917c0.379,0,0.688,0.308,0.688,0.687c0,0.379-0.309,0.688-0.688,0.688h-2.604c-0.378,0-0.687-0.308-0.687-0.688v-2.603c0-0.001,0-0.001,0-0.001c0,0,0-0.001,0-0.001v-2.601c0-0.001,0-0.001,0-0.002c0-0.379,0.308-0.687,0.687-0.687h2.604c0.379,0,0.688,0.308,0.688,0.687s-0.308,0.687-0.688,0.687h-1.917v1.23H32.052z" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+        </symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M22.675 0H1.325C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.325 24h11.495v-9.294H9.692V11.01h3.128V8.309c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.675 0z" />
+        </symbol>
+        <symbol id="d-squiggle" viewBox="0 0 200 14" preserveAspectRatio="none">
+            <path pathLength="1" d="M3 9 C 30 5, 60 10, 95 7 S 160 5, 197 8" />
+        </symbol>
+        <symbol id="l-petal" viewBox="0 0 40 60">
+            <path fill="currentColor" fill-opacity="0.85"
+                d="M20 58 C 5 45 2 20 13 7 C 16 3 24 3 27 7 C 38 20 35 45 20 58 Z" />
+            <path class="petal-vein" d="M20 54 C 19 40 20 24 20 10 M20 34 C 15 28 13 22 13 16 M20 34 C 25 28 27 22 27 16" />
+        </symbol>
+        <symbol id="l-leaf" viewBox="0 0 100 100">
+            <path fill="currentColor" d="M50 4 C 80 24 84 62 50 96 C 16 62 20 24 50 4 Z" />
+            <path class="vein"
+                d="M50 12 V 94 M50 34 L35 24 M50 34 L65 24 M50 54 L31 41 M50 54 L69 41 M50 74 L36 62 M50 74 L64 62" />
+        </symbol>
+        <symbol id="l-maple" viewBox="0 0 100 100">
+            <path fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"
+                d="M50 4 L58 24 L72 16 L69 36 L90 33 L78 49 L90 59 L68 61 L72 79 L54 68 L50 82 L46 68 L28 79 L32 61 L10 59 L22 49 L10 33 L31 36 L28 16 L42 24 Z" />
+            <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M50 80 V 98" />
+            <path class="vein" d="M50 66 V 14 M50 66 L80 38 M50 66 L20 38 M50 66 L76 60 M50 66 L24 60" />
+        </symbol>
+        <symbol id="l-sprig" viewBox="0 0 100 160">
+            <path class="stem" d="M50 158 C 46 120 54 70 48 6" />
+            <g fill="currentColor">
+                <ellipse cx="36" cy="132" rx="13" ry="9" transform="rotate(-25 36 132)" />
+                <ellipse cx="64" cy="112" rx="13" ry="9" transform="rotate(25 64 112)" />
+                <ellipse cx="36" cy="90" rx="12" ry="8.5" transform="rotate(-25 36 90)" />
+                <ellipse cx="63" cy="70" rx="11" ry="8" transform="rotate(25 63 70)" />
+                <ellipse cx="37" cy="50" rx="10" ry="7" transform="rotate(-25 37 50)" />
+                <ellipse cx="60" cy="31" rx="9" ry="6.5" transform="rotate(25 60 31)" />
+                <ellipse cx="48" cy="11" rx="6" ry="8" />
+            </g>
+        </symbol>
+        <symbol id="l-flower" viewBox="0 0 100 100">
+            <g fill="currentColor">
+                <ellipse cx="50" cy="27" rx="14" ry="21" />
+                <ellipse cx="50" cy="27" rx="14" ry="21" transform="rotate(72 50 50)" />
+                <ellipse cx="50" cy="27" rx="14" ry="21" transform="rotate(144 50 50)" />
+                <ellipse cx="50" cy="27" rx="14" ry="21" transform="rotate(216 50 50)" />
+                <ellipse cx="50" cy="27" rx="14" ry="21" transform="rotate(288 50 50)" />
+            </g>
+            <circle cx="50" cy="50" r="10" fill="#c99a3e" />
+        </symbol>
+        <symbol id="l-daisy" viewBox="0 0 100 100">
+            <g fill="currentColor">
+                <ellipse cx="50" cy="26" rx="6" ry="20" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(36 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(72 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(108 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(144 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(180 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(216 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(252 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(288 50 50)" />
+                <ellipse cx="50" cy="26" rx="6" ry="20" transform="rotate(324 50 50)" />
+            </g>
+            <circle cx="50" cy="50" r="9" fill="#d4a03f" />
+        </symbol>
+    </svg>
+
+    <!-- A few leaves drifting down -->
+    <div class="falling" aria-hidden="true">
+        <svg style="--l: 12%; --s: 22px; --d: 22s; --dl: -3s; --c: #a95a37"><use href="#l-leaf" /></svg>
+        <svg style="--l: 38%; --s: 18px; --d: 26s; --dl: -14s; --c: #c99a3e"><use href="#l-maple" /></svg>
+        <svg style="--l: 67%; --s: 24px; --d: 24s; --dl: -8s; --c: #6f7a48"><use href="#l-leaf" /></svg>
+        <svg style="--l: 88%; --s: 20px; --d: 28s; --dl: -20s; --c: #b9733f"><use href="#l-maple" /></svg>
     </div>
 
     <!-- Navigation -->
-    <nav class="navbar glass">
-        <div class="nav-container">
-            <div class="logo">Ballphantom</div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
+    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="#home" class="brand">Ball's journal</a>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" class="nav-link">Work</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content glass">
-            <div class="profile-container">
-                <div class="profile-image">
-                    <img src="images/profile/profile.jpg" alt="Profile Picture">
+    <div class="desk">
+        <!-- Leaves and flowers scattered on the desk: "under" sit beneath the notebook, "over" rest on top -->
+        <div class="scatter" aria-hidden="true">
+            <svg class="decor left under" style="--x: -118px; --y: 1%; --s: 120px; --rot: -20deg; --c: #a95a37"><use href="#l-maple" /></svg>
+            <svg class="decor left under" style="--x: -70px; --y: 7%; --s: 86px; --rot: 40deg; --c: #6f7a48; --dl: -2s"><use href="#l-leaf" /></svg>
+            <svg class="decor left over" style="--x: -34px; --y: 4%; --s: 52px; --rot: 10deg; --c: #c7837a; --dl: -4s"><use href="#l-flower" /></svg>
+            <svg class="decor left under tall" style="--x: -96px; --y: 28%; --s: 90px; --rot: 18deg; --c: #8f9a6a; --dl: -1s"><use href="#l-sprig" /></svg>
+            <svg class="decor left under" style="--x: -64px; --y: 34%; --s: 62px; --rot: -60deg; --c: #c99a3e; --dl: -5s"><use href="#l-leaf" /></svg>
+            <svg class="decor left over" style="--x: -40px; --y: 52%; --s: 42px; --rot: 0deg; --c: #efe2c8; --dl: -3s"><use href="#l-daisy" /></svg>
+            <svg class="decor left under" style="--x: -124px; --y: 66%; --s: 104px; --rot: 30deg; --c: #c99a3e; --dl: -6s"><use href="#l-maple" /></svg>
+            <svg class="decor left over" style="--x: -30px; --y: 72%; --s: 46px; --rot: -15deg; --c: #9a8fae; --dl: -2s"><use href="#l-flower" /></svg>
+            <svg class="decor left under" style="--x: -92px; --y: 91%; --s: 92px; --rot: -40deg; --c: #4e5a3a; --dl: -4s"><use href="#l-leaf" /></svg>
+
+            <svg class="decor right under tall" style="--x: -88px; --y: 0%; --s: 96px; --rot: -28deg; --c: #7d8a5a; --dl: -3s"><use href="#l-sprig" /></svg>
+            <svg class="decor right over" style="--x: -28px; --y: 3%; --s: 54px; --rot: 20deg; --c: #c7837a; --dl: -1s"><use href="#l-flower" /></svg>
+            <svg class="decor right under" style="--x: -82px; --y: 17%; --s: 72px; --rot: 70deg; --c: #b9733f; --dl: -5s"><use href="#l-leaf" /></svg>
+            <svg class="decor right under" style="--x: -112px; --y: 43%; --s: 112px; --rot: -10deg; --c: #6f7a48; --dl: -2s"><use href="#l-maple" /></svg>
+            <svg class="decor right over" style="--x: -34px; --y: 47%; --s: 38px; --rot: 10deg; --c: #efe2c8; --dl: -6s"><use href="#l-daisy" /></svg>
+            <svg class="decor right under" style="--x: -88px; --y: 62%; --s: 80px; --rot: 20deg; --c: #8f9a6a; --dl: -4s"><use href="#l-leaf" /></svg>
+            <svg class="decor right over" style="--x: -36px; --y: 84%; --s: 50px; --rot: -25deg; --c: #efe2c8; --dl: -3s"><use href="#l-flower" /></svg>
+            <svg class="decor right under" style="--x: -100px; --y: 93%; --s: 100px; --rot: 50deg; --c: #a95a37; --dl: -1s"><use href="#l-maple" /></svg>
+
+            <!-- extra layers so the corners read as a small pile -->
+            <svg class="decor left under" style="--x: -56px; --y: -46px; --s: 92px; --rot: 15deg; --c: #c99a3e; --dl: -7s"><use href="#l-maple" /></svg>
+            <svg class="decor left under" style="--x: -136px; --y: 12%; --s: 72px; --rot: 100deg; --c: #a95a37; --dl: -3s"><use href="#l-leaf" /></svg>
+            <svg class="decor left over" style="--x: -18px; --y: 19%; --s: 34px; --rot: -30deg; --c: #6f7a48; --dl: -5s"><use href="#l-leaf" /></svg>
+            <svg class="decor left under" style="--x: -104px; --y: 47%; --s: 82px; --rot: -50deg; --c: #b9733f; --dl: -2s"><use href="#l-maple" /></svg>
+            <svg class="decor left under" style="--x: -142px; --y: 81%; --s: 72px; --rot: 10deg; --c: #8f9a6a; --dl: -6s"><use href="#l-leaf" /></svg>
+            <svg class="decor left over" style="--x: -48px; --y: calc(100% - 30px); --s: 58px; --rot: 30deg; --c: #c7837a; --dl: -4s"><use href="#l-flower" /></svg>
+            <svg class="decor right under" style="--x: -44px; --y: -38px; --s: 76px; --rot: 60deg; --c: #c99a3e; --dl: -2s"><use href="#l-leaf" /></svg>
+            <svg class="decor right under" style="--x: -142px; --y: 28%; --s: 92px; --rot: 20deg; --c: #a95a37; --dl: -5s"><use href="#l-maple" /></svg>
+            <svg class="decor right over" style="--x: -22px; --y: 30%; --s: 36px; --rot: 140deg; --c: #6f7a48; --dl: -1s"><use href="#l-leaf" /></svg>
+            <svg class="decor right under" style="--x: -132px; --y: 75%; --s: 80px; --rot: -30deg; --c: #4e5a3a; --dl: -7s"><use href="#l-leaf" /></svg>
+            <svg class="decor right under" style="--x: -40px; --y: calc(100% - 56px); --s: 112px; --rot: -20deg; --c: #c99a3e; --dl: -3s"><use href="#l-maple" /></svg>
+        </div>
+
+    <main class="notebook">
+        <div class="binding" aria-hidden="true"></div>
+        <div class="ribbon" aria-hidden="true"></div>
+
+        <!-- Hero -->
+        <section id="home" class="entry hero">
+            <div class="hero-text reveal">
+                <p class="entry-date"><span id="today">Today</span> &nbsp;/&nbsp; mood: quiet &amp; focused</p>
+                <p class="hand dear">Note to self —</p>
+                <h1 class="hero-title">Hi, I'm <mark class="highlight">Piyapong Wongfai</mark></h1>
+                <p class="hero-subtitle"><span class="typed">Full Stack Developer</span></p>
+                <p class="hero-note">A quiet developer who'd rather let the code do the talking. Usually found with
+                    headphones on, a cup of coffee nearby, and one more bug to fix.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Contact Me</a>
+                    <a href="files/CV.pdf" class="btn btn-secondary" download>Download CV <span
+                            aria-hidden="true">↓</span></a>
                 </div>
             </div>
-            <h1 class="hero-title">Hello! I'm <span class="highlight">Piyapong Wongfai</span></h1>
-            <p class="hero-subtitle">Full Stack Developer</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">Contact Me</a>
-                <a href="files/CV.pdf" class="btn btn-secondary" download aria-label="Download CV (PDF)">Download CV</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="glass-card">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>Hello! I'm Piyapong Wongfai, a passionate web developer who loves creating beautiful and
-                            functional digital experiences. With expertise in both design and development.</p>
-                        <p>I'm committed to crafting solutions that not only look great but also work seamlessly and
-                            efficiently.</p>
-                        <div class="about-info">
-                            <div class="info-item">
-                                <span class="info-label">👤 Full Name:</span>
-                                <span class="info-value">Piyapong Wongfai</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">🎂 Birthday:</span>
-                                <span class="info-value">15 May 2002</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">🎯 Age:</span>
-                                <span class="info-value" id="age">...</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">💼 Current Role:</span>
-                                <span class="info-value">Junior Full Stack Developer at CT Software Co., Ltd.</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">📧 Email:</span>
-                                <span class="info-value">Piyapong.wongfai1@gmail.com</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">📍 Location:</span>
-                                <span class="info-value">Bangkok, Thailand</span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="hero-photo reveal">
+                <svg class="tucked" aria-hidden="true"><use href="#l-sprig" /></svg>
+                <svg class="tucked-flower" aria-hidden="true"><use href="#l-daisy" /></svg>
+                <figure class="polaroid polaroid-back" aria-hidden="true">
+                    <img src="images/profile/profile.jpg" alt="" width="260" height="260">
+                </figure>
+                <figure class="polaroid tilt-right">
+                    <span class="tape" aria-hidden="true"></span>
+                    <img src="images/profile/me2.jpg" alt="Piyapong Wongfai" width="260" height="260">
+                    <figcaption>me, mid-debug</figcaption>
+                </figure>
+                <svg class="coffee" viewBox="0 0 64 64" aria-hidden="true">
+                    <path class="steam" d="M24 22 c-4 -5 4 -8 0 -14" />
+                    <path class="steam" d="M32 22 c-4 -5 4 -8 0 -14" />
+                    <path class="steam" d="M40 22 c-4 -5 4 -8 0 -14" />
+                    <path class="cup cup-body" d="M14 28 h32 v10 a14 14 0 0 1 -14 14 h-4 a14 14 0 0 1 -14 -14 z" />
+                    <path class="cup" d="M46 31 h3 a6 6 0 0 1 0 12 h-4" />
+                    <path class="cup" d="M8 58 h44" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="entry">
+            <!-- Dried petals pressed and taped onto the page -->
+            <div class="petals" aria-hidden="true">
+                <svg class="petal" style="--px: 46px; --py: 0px; --pr: 8deg; --pc: #d4958a"><use href="#l-petal" /></svg>
+                <svg class="petal" style="--px: 86px; --py: 30px; --pr: 78deg; --pc: #e2b0a6"><use href="#l-petal" /></svg>
+                <svg class="petal" style="--px: 66px; --py: 70px; --pr: 150deg; --pc: #c7837a"><use href="#l-petal" /></svg>
+                <svg class="petal" style="--px: 20px; --py: 64px; --pr: 215deg; --pc: #e8cdb5"><use href="#l-petal" /></svg>
+                <svg class="petal" style="--px: 8px; --py: 20px; --pr: -70deg; --pc: #d9a29a"><use href="#l-petal" /></svg>
+                <svg class="petal petal-small" style="--px: 118px; --py: 92px; --pr: 40deg; --pc: #a99bbd"><use href="#l-petal" /></svg>
+                <span class="tape"></span>
+            </div>
+            <header class="entry-head reveal">
+                <p class="entry-date">Page 01</p>
+                <h2 class="entry-title">About me
+                    <svg class="underline" aria-hidden="true"><use href="#d-squiggle" /></svg>
+                </h2>
+            </header>
+            <div class="about reveal">
+                <div class="about-text">
+                    <p>Hello! I'm Piyapong Wongfai, a passionate web developer who loves creating beautiful and
+                        functional digital experiences. With expertise in both design and development.</p>
+                    <p>I'm committed to crafting solutions that not only look great but also work seamlessly and
+                        efficiently.</p>
+                    <figure class="polaroid about-photo">
+                        <span class="tape" aria-hidden="true"></span>
+                        <img src="images/profile/me.jpg" alt="Piyapong outdoors under the trees" width="240"
+                            height="240" loading="lazy">
+                        <figcaption>a rare day outside ☀</figcaption>
+                    </figure>
+                </div>
+                <div class="index-card">
+                    <span class="tape" aria-hidden="true"></span>
+                    <ul class="facts">
+                        <li><span class="fact-label">Full Name</span><span>Piyapong Wongfai</span></li>
+                        <li><span class="fact-label">Birthday</span><span>15 May 2002</span></li>
+                        <li><span class="fact-label">Age</span><span id="age">...</span></li>
+                        <li><span class="fact-label">Current Role</span><span>Junior Full Stack Developer at CT
+                                Software Co., Ltd.</span></li>
+                        <li><span class="fact-label">Email</span><span>Piyapong.wongfai1<wbr>@gmail.com</span></li>
+                        <li><span class="fact-label">Location</span><span>Bangkok, Thailand</span></li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <div class="glass-card">
-                <h2 class="section-title">Skills & Technologies</h2>
-                <div class="skills-grid">
-                    <div class="skill-item glass-mini">
-                        <div class="skill-icon">💻</div>
-                        <h3>Frontend Development</h3>
-                        <p>HTML, CSS, JavaScript, React, Next.js, Angular, JSP, Servlet, Tailwind, Bootstrap</p>
+        <!-- Skills -->
+        <section id="skills" class="entry">
+            <header class="entry-head reveal">
+                <p class="entry-date">Page 02</p>
+                <h2 class="entry-title">Skills &amp; Technologies
+                    <svg class="underline" aria-hidden="true"><use href="#d-squiggle" /></svg>
+                </h2>
+                <p class="hand subnote">things I'm comfortable with</p>
+            </header>
+            <div class="tag-grid">
+                <article class="skill-tag reveal" style="--c: var(--kraft); --r: -1.5deg">
+                    <span class="skill-icon" aria-hidden="true">💻</span>
+                    <h3>Frontend Development</h3>
+                    <p>HTML, CSS, JavaScript, TypeScript, React, Next.js, Angular, jQuery, JSP, Tailwind, Bootstrap</p>
+                </article>
+                <article class="skill-tag reveal" style="--c: var(--sage); --r: 1deg">
+                    <span class="skill-icon" aria-hidden="true">🎨</span>
+                    <h3>UI/UX Design</h3>
+                    <p>Figma, Canva</p>
+                </article>
+                <article class="skill-tag reveal" style="--c: var(--slate); --r: -0.5deg">
+                    <span class="skill-icon" aria-hidden="true">⚙️</span>
+                    <h3>Backend Development</h3>
+                    <p>Node.js (Express, NestJS), Java (Spring Boot, Servlet), REST APIs, MySQL, MongoDB, Oracle Database</p>
+                </article>
+                <article class="skill-tag reveal" style="--c: var(--sand); --r: 1.5deg">
+                    <span class="skill-icon" aria-hidden="true">📱</span>
+                    <h3>Responsive Design</h3>
+                    <p>Mobile-First, Cross-Browser, Accessibility</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="entry">
+            <header class="entry-head reveal">
+                <p class="entry-date">Page 03</p>
+                <h2 class="entry-title">Experience
+                    <svg class="underline" aria-hidden="true"><use href="#d-squiggle" /></svg>
+                </h2>
+                <p class="hand subnote">where I've been, page by page</p>
+            </header>
+
+            <ol class="timeline">
+                <li class="tl-item is-now reveal">
+                    <p class="tl-date">Oct 2025 — Present <span class="stamp">now</span></p>
+                    <h3>Junior Full Stack Developer</h3>
+                    <p class="tl-org">CT Software Co., Ltd.</p>
+                    <p>Building and maintaining web applications across the front end and back end.</p>
+                </li>
+                <li class="tl-item reveal">
+                    <p class="tl-date">Oct 2024 — Sep 2025</p>
+                    <h3>Programmer</h3>
+                    <p class="tl-org">YIP IN TSOI &amp; Co., Ltd.</p>
+                    <p>Built a web-based Information Management System for a state-owned enterprise, replacing
+                        paper-based document handling with data entry, search and automated reporting.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">Oracle DB</span>
                     </div>
-                    <div class="skill-item glass-mini">
-                        <div class="skill-icon">🎨</div>
-                        <h3>UI/UX Design</h3>
-                        <p>Figma, Canva</p>
+                </li>
+                <li class="tl-item reveal">
+                    <p class="tl-date">Oct 2022 — Oct 2024</p>
+                    <h3>Full Stack Developer</h3>
+                    <p class="tl-org">Freelance</p>
+                    <p>Built online lottery platforms for Thailand and Laos, an e-commerce site with its back office,
+                        and a free Wi-Fi captive portal for Lao airports.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">EJS</span>
+                        <span class="tag">Sequelize</span>
+                        <span class="tag">Docker</span>
                     </div>
-                    <div class="skill-item glass-mini">
-                        <div class="skill-icon">⚙️</div>
-                        <h3>Backend Development</h3>
-                        <p>Node.js, Java, MySQL, MongoDB, Oracle SQL</p>
+                </li>
+                <li class="tl-item reveal">
+                    <p class="tl-date">Oct 2022 — Feb 2024</p>
+                    <h3>Front-End Developer (WIL)</h3>
+                    <p class="tl-org">20Scoops CNX</p>
+                    <p>Year-long work-integrated learning program with a four-month co-op placement. Built a dental
+                        clinic booking system and a German scholarship website.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Tailwind</span>
                     </div>
-                    <div class="skill-item glass-mini">
-                        <div class="skill-icon">📱</div>
-                        <h3>Responsive Design</h3>
-                        <p>Mobile-First, Cross-Browser, Accessibility</p>
+                </li>
+                <li class="tl-item tl-edu reveal">
+                    <div>
+                        <p class="tl-date">Education</p>
+                        <h3>Information and Communication Technology</h3>
+                        <p class="tl-org">Major in Computer Engineering · GPA 3.12</p>
                     </div>
+                    <figure class="polaroid grad-photo">
+                        <span class="tape" aria-hidden="true"></span>
+                        <img src="images/profile/me3.jpg" alt="Piyapong on graduation day" width="170" height="170"
+                            loading="lazy">
+                        <figcaption>graduation day</figcaption>
+                    </figure>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="entry">
+            <div class="pressed" aria-hidden="true">
+                <svg class="pressed-stem"><use href="#l-sprig" /></svg>
+                <svg class="pressed-bloom"><use href="#l-flower" /></svg>
+                <span class="tape"></span>
+            </div>
+            <header class="entry-head reveal">
+                <p class="entry-date">Page 04</p>
+                <h2 class="entry-title">My Projects
+                    <svg class="underline" aria-hidden="true"><use href="#d-squiggle" /></svg>
+                </h2>
+                <p class="hand subnote">things I've built, quietly</p>
+            </header>
+            <div class="projects-grid">
+                <article class="project polaroid reveal" style="--r: -1.5deg">
+                    <span class="tape" aria-hidden="true"></span>
+                    <div class="project-image">
+                        <img src="images/project/website/jj.jpg" alt="E-commerce Platform screenshot" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce Platform</h3>
+                        <p>E-commerce platform for buying and selling products online</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">Node.js</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project polaroid reveal" style="--r: 1.5deg">
+                    <span class="tape" aria-hidden="true"></span>
+                    <div class="project-image">
+                        <img src="images/project/website/lekluay.webp" alt="Online Lottery Selling Platform screenshot"
+                            loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3>Online Lottery Selling Platform</h3>
+                        <p>Platform for selling lottery online can scan lottery tickets and up to website</p>
+                        <div class="project-tags">
+                            <span class="tag">EJS</span>
+                            <span class="tag">Bootstrap5</span>
+                            <span class="tag">Node.js</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project polaroid reveal" style="--r: -1deg">
+                    <span class="tape" aria-hidden="true"></span>
+                    <div class="project-image">
+                        <img src="images/project/website/c_portal.webp" alt="Wi-Fi Portal for Airports screenshot"
+                            loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3>Wi-Fi Portal for Airports</h3>
+                        <p>The web page travelers see before getting online at airports in Laos</p>
+                        <div class="project-tags">
+                            <span class="tag">Angular</span>
+                            <span class="tag">NestJS</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Jenkins</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="entry">
+            <header class="entry-head reveal">
+                <p class="entry-date">Page 05</p>
+                <h2 class="entry-title">Contact Me
+                    <svg class="underline" aria-hidden="true"><use href="#d-squiggle" /></svg>
+                </h2>
+                <p class="hand subnote">not much of a talker, but I always reply.</p>
+            </header>
+
+            <div class="contact-cards">
+                <div class="contact-card reveal" style="--c: var(--rust)">
+                    <div class="contact-icon"><svg><use href="#i-mail" /></svg></div>
+                    <div class="contact-body">
+                        <p class="contact-label">Email</p>
+                        <p class="contact-value">Piyapong.wongfai1<wbr>@gmail.com</p>
+                    </div>
+                    <button class="copy-btn" data-copy="Piyapong.wongfai1@gmail.com" data-label="Email">Copy</button>
+                </div>
+                <div class="contact-card reveal" style="--c: var(--mustard)">
+                    <div class="contact-icon"><svg><use href="#i-phone" /></svg></div>
+                    <div class="contact-body">
+                        <p class="contact-label">Phone</p>
+                        <p class="contact-value">+66 99 463 5362</p>
+                    </div>
+                    <button class="copy-btn" data-copy="+66 99 463 5362" data-label="Phone">Copy</button>
+                </div>
+                <div class="contact-card reveal" style="--c: var(--olive)">
+                    <div class="contact-icon"><svg><use href="#i-line" /></svg></div>
+                    <div class="contact-body">
+                        <p class="contact-label">Line ID</p>
+                        <p class="contact-value">15052545ball</p>
+                    </div>
+                    <button class="copy-btn" data-copy="15052545ball" data-label="Line ID">Copy</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="glass-card">
-                <h2 class="section-title">My Projects</h2>
-                <div class="projects-grid">
-                    <div class="project-item glass-mini">
-                        <div class="project-image">
-                            <img src="images\project\website\jj.jpg" alt="Project 1">
-                        </div>
-                        <div class="project-content">
-                            <h3>E-commerce Platform</h3>
-                            <p>E-commerce platform for buying and selling products online</p>
-                            <div class="project-tags">
-                                <span class="tag">React</span>
-                                <span class="tag">Tailwind</span>
-                                <span class="tag">Node.js</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-item glass-mini">
-                        <div class="project-image">
-                            <img src="images\project\website\lekluay.webp" alt="Project 2">
-                        </div>
-                        <div class="project-content">
-                            <h3>Online Lottery Selling Platform</h3>
-                            <p>Platform for selling lottery online can scan lottery tickets and up to website</p>
-                            <div class="project-tags">
-                                <span class="tag">EJS</span>
-                                <span class="tag">Bootstrap5</span>
-                                <span class="tag">Node.js</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- <div class="project-item glass-mini">
-                        <div class="project-image">
-                            <img src="project3.jpg" alt="Project 3">
-                        </div>
-                        <div class="project-content">
-                            <h3>Project 3</h3>
-                            <p>Description about the project, technologies used, and the results achieved</p>
-                            <div class="project-tags">
-                                <span class="tag">JavaScript</span>
-                                <span class="tag">API</span>
-                                <span class="tag">Bootstrap</span>
-                            </div>
-                        </div>
-                    </div> -->
-                </div>
+            <div class="socials reveal">
+                <a href="https://github.com/Ballphantom" class="social" target="_blank" rel="noreferrer"
+                    aria-label="GitHub"><svg><use href="#i-github" /></svg></a>
+                <a href="https://www.facebook.com/ball.owner/" class="social" target="_blank" rel="noreferrer"
+                    aria-label="Facebook"><svg><use href="#i-facebook" /></svg></a>
+                <a href="tel:+66994635362" class="social" aria-label="Call"><svg><use href="#i-phone" /></svg></a>
+                <a href="https://line.me/R/ti/p/15052545ball" class="social" target="_blank" rel="noreferrer"
+                    aria-label="Line"><svg><use href="#i-line" /></svg></a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="glass-card">
-                <h2 class="section-title">Contact Me</h2>
-                <div class="contact-content">
-                    <div class="contact-cards">
-                        <div class="contact-card glass-mini">
-                            <div class="contact-header">
-                                <div class="contact-icon email">
-                                    <svg viewBox="0 0 24 24" fill="currentColor">
-                                        <path
-                                            d="M2 4a2 2 0 012-2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 .5V6l8 4.5L20 6V4.5L12 9 4 4.5z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="contact-label">Email</p>
-                                    <p class="contact-value">Piyapong.wongfai1@gmail.com</p>
-                                </div>
-                            </div>
-                            <button class="copy-btn" data-copy="Piyapong.wongfai1@gmail.com"
-                                data-label="Email">Copy</button>
-                        </div>
-
-                        <div class="contact-card glass-mini">
-                            <div class="contact-header">
-                                <div class="contact-icon phone">
-                                    <svg viewBox="0 0 24 24" fill="currentColor">
-                                        <path
-                                            d="M6.62 10.79a15.534 15.534 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.56 0 1 .44 1 1V21c0 .56-.44 1-1 1C10.07 22 2 13.93 2 4c0-.56.44-1 1-1h3.5c.56 0 1 .44 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="contact-label">Phone</p>
-                                    <p class="contact-value">+66 99 463 5362</p>
-                                </div>
-                            </div>
-                            <button class="copy-btn" data-copy="+66 99 463 5362" data-label="Phone">Copy</button>
-                        </div>
-
-                        <div class="contact-card glass-mini">
-                            <div class="contact-header">
-                                <div class="contact-icon line">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-                                        <path fill="#00c300"
-                                            d="M12.5,42h23c3.59,0,6.5-2.91,6.5-6.5v-23C42,8.91,39.09,6,35.5,6h-23C8.91,6,6,8.91,6,12.5v23C6,39.09,8.91,42,12.5,42z">
-                                        </path>
-                                        <path fill="#fff"
-                                            d="M37.113,22.417c0-5.865-5.88-10.637-13.107-10.637s-13.108,4.772-13.108,10.637c0,5.258,4.663,9.662,10.962,10.495c0.427,0.092,1.008,0.282,1.155,0.646c0.132,0.331,0.086,0.85,0.042,1.185c0,0-0.153,0.925-0.187,1.122c-0.057,0.331-0.263,1.296,1.135,0.707c1.399-0.589,7.548-4.445,10.298-7.611h-0.001C36.203,26.879,37.113,24.764,37.113,22.417z M18.875,25.907h-2.604c-0.379,0-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687c0.379,0,0.687,0.308,0.687,0.687v4.521h1.917c0.379,0,0.687,0.308,0.687,0.687C19.562,25.598,19.254,25.907,18.875,25.907z M21.568,25.219c0,0.379-0.308,0.688-0.687,0.688s-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687s0.687,0.308,0.687,0.687V25.219z M27.838,25.219c0,0.297-0.188,0.559-0.47,0.652c-0.071,0.024-0.145,0.036-0.218,0.036c-0.215,0-0.42-0.103-0.549-0.275l-2.669-3.635v3.222c0,0.379-0.308,0.688-0.688,0.688c-0.379,0-0.688-0.308-0.688-0.688V20.01c0-0.296,0.189-0.558,0.47-0.652c0.071-0.024,0.144-0.035,0.218-0.035c0.214,0,0.42,0.103,0.549,0.275l2.67,3.635V20.01c0-0.379,0.309-0.687,0.688-0.687c0.379,0,0.687,0.308,0.687,0.687V25.219z M32.052,21.927c0.379,0,0.688,0.308,0.688,0.688c0,0.379-0.308,0.687-0.688,0.687h-1.917v1.23h1.917c0.379,0,0.688,0.308,0.688,0.687c0,0.379-0.309,0.688-0.688,0.688h-2.604c-0.378,0-0.687-0.308-0.687-0.688v-2.603c0-0.001,0-0.001,0-0.001c0,0,0-0.001,0-0.001v-2.601c0-0.001,0-0.001,0-0.002c0-0.379,0.308-0.687,0.687-0.687h2.604c0.379,0,0.688,0.308,0.688,0.687s-0.308,0.687-0.688,0.687h-1.917v1.23H32.052z">
-                                        </path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="contact-label">Line ID</p>
-                                    <p class="contact-value">15052545ball</p>
-                                </div>
-                            </div>
-                            <button class="copy-btn" data-copy="15052545ball" data-label="Line ID">Copy</button>
-                        </div>
-                    </div>
-
-                    <div class="social-icons-row">
-                        <a href="https://github.com/Ballphantom" class="social-icon glass-mini" target="_blank"
-                            rel="noreferrer" aria-label="GitHub">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                            </svg>
-                        </a>
-                        <a href="https://www.facebook.com/ball.owner/" class="social-icon glass-mini" target="_blank"
-                            rel="noreferrer" aria-label="Facebook">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M22.675 0H1.325C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.325 24h11.495v-9.294H9.692V11.01h3.128V8.309c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.675 0z" />
-                            </svg>
-                        </a>
-                        <a href="tel:+66994635362" class="social-icon glass-mini" aria-label="Call">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M6.62 10.79a15.534 15.534 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.56 0 1 .44 1 1V21c0 .56-.44 1-1 1C10.07 22 2 13.93 2 4c0-.56.44-1 1-1h3.5c.56 0 1 .44 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                            </svg>
-                        </a>
-                        <a href="https://line.me/R/ti/p/15052545ball" class="social-icon glass-mini" target="_blank"
-                            rel="noreferrer" aria-label="Line">
-                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100"
-                                viewBox="0 0 48 48">
-                                <path fill="#00c300"
-                                    d="M12.5,42h23c3.59,0,6.5-2.91,6.5-6.5v-23C42,8.91,39.09,6,35.5,6h-23C8.91,6,6,8.91,6,12.5v23C6,39.09,8.91,42,12.5,42z">
-                                </path>
-                                <path fill="#fff"
-                                    d="M37.113,22.417c0-5.865-5.88-10.637-13.107-10.637s-13.108,4.772-13.108,10.637c0,5.258,4.663,9.662,10.962,10.495c0.427,0.092,1.008,0.282,1.155,0.646c0.132,0.331,0.086,0.85,0.042,1.185c0,0-0.153,0.925-0.187,1.122c-0.057,0.331-0.263,1.296,1.135,0.707c1.399-0.589,7.548-4.445,10.298-7.611h-0.001C36.203,26.879,37.113,24.764,37.113,22.417z M18.875,25.907h-2.604c-0.379,0-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687c0.379,0,0.687,0.308,0.687,0.687v4.521h1.917c0.379,0,0.687,0.308,0.687,0.687C19.562,25.598,19.254,25.907,18.875,25.907z M21.568,25.219c0,0.379-0.308,0.688-0.687,0.688s-0.687-0.308-0.687-0.688V20.01c0-0.379,0.308-0.687,0.687-0.687s0.687,0.308,0.687,0.687V25.219z M27.838,25.219c0,0.297-0.188,0.559-0.47,0.652c-0.071,0.024-0.145,0.036-0.218,0.036c-0.215,0-0.42-0.103-0.549-0.275l-2.669-3.635v3.222c0,0.379-0.308,0.688-0.688,0.688c-0.379,0-0.688-0.308-0.688-0.688V20.01c0-0.296,0.189-0.558,0.47-0.652c0.071-0.024,0.144-0.035,0.218-0.035c0.214,0,0.42,0.103,0.549,0.275l2.67,3.635V20.01c0-0.379,0.309-0.687,0.688-0.687c0.379,0,0.687,0.308,0.687,0.687V25.219z M32.052,21.927c0.379,0,0.688,0.308,0.688,0.688c0,0.379-0.308,0.687-0.688,0.687h-1.917v1.23h1.917c0.379,0,0.688,0.308,0.688,0.687c0,0.379-0.309,0.688-0.688,0.688h-2.604c-0.378,0-0.687-0.308-0.687-0.688v-2.603c0-0.001,0-0.001,0-0.001c0,0,0-0.001,0-0.001v-2.601c0-0.001,0-0.001,0-0.002c0-0.379,0.308-0.687,0.687-0.687h2.604c0.379,0,0.688,0.308,0.688,0.687s-0.308,0.687-0.688,0.687h-1.917v1.23H32.052z">
-                                </path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
+        <footer class="footer">
+            <div class="cat" aria-hidden="true">
+                <span class="zzz">z</span><span class="zzz">z</span><span class="zzz">z</span>
+                <svg viewBox="0 0 120 60">
+                    <path d="M22 52 C 12 48 14 30 30 26 C 50 21 82 24 96 36 C 104 44 101 52 92 52 Z" />
+                    <path d="M26 31 L 27 16 L 38 25" />
+                    <path d="M44 24 L 52 13 L 55 28" />
+                    <path d="M31 38 q3 3 6 0 M43 37 q3 3 6 0" />
+                    <path class="tail" d="M92 52 C 110 54 116 40 106 34" />
+                </svg>
             </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer glass">
-        <p>&copy; 2026 Ballphantom. All rights reserved.</p>
-    </footer>
+            <p class="hand signature">that's all for today. — Ball</p>
+            <p class="copyright">&copy; 2026 Ballphantom. All rights reserved.</p>
+        </footer>
+    </main>
+    </div>
 
     <script src="script.js"></script>
 </body>

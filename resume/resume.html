@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  Resume source. Regenerate files/CV.pdf with:
+  msedge --headless=new --no-pdf-header-footer --print-to-pdf=files/CV.pdf resume/resume.html
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Piyapong Wongfai — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        :root {
+            --ink: #22262c;
+            --soft: #5d6168;
+            --line: #e2ddd3;
+            --accent: #a95a37;
+            --tint: #f6f1e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+            font-size: 9.6pt;
+            line-height: 1.45;
+            color: var(--ink);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 14mm 15mm 12mm;
+        }
+
+        /* Header */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8mm;
+            align-items: center;
+            padding-bottom: 5mm;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        h1 {
+            font-size: 25pt;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            margin-top: 1mm;
+            font-size: 12pt;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1mm 5mm;
+            margin-top: 3mm;
+            list-style: none;
+            font-size: 8.8pt;
+            color: var(--soft);
+        }
+
+        .contact a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .photo {
+            width: 26mm;
+            height: 34mm;
+            object-fit: cover;
+            border-radius: 2mm;
+        }
+
+        /* Sections */
+        section {
+            margin-top: 5.5mm;
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+            margin-bottom: 2.5mm;
+            font-size: 9pt;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-variant-ligatures: none;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .summary {
+            text-align: justify;
+        }
+
+        /* Experience */
+        .job + .job {
+            margin-top: 3.6mm;
+        }
+
+        .job-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4mm;
+        }
+
+        .job-title {
+            font-size: 10.4pt;
+            font-weight: 600;
+        }
+
+        .job-title .org {
+            font-weight: 400;
+            color: var(--soft);
+        }
+
+        .date {
+            flex-shrink: 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 8.2pt;
+            color: var(--soft);
+        }
+
+        .now {
+            color: var(--accent);
+        }
+
+        ul.points {
+            margin-top: 1mm;
+            padding-left: 4.5mm;
+        }
+
+        ul.points li + li {
+            margin-top: 0.6mm;
+        }
+
+        ul.points li::marker {
+            color: var(--accent);
+        }
+
+        .stack {
+            margin-top: 1.2mm;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 7.8pt;
+            color: var(--soft);
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: 26mm 1fr;
+            gap: 1.4mm 4mm;
+        }
+
+        .skills dt {
+            font-weight: 600;
+        }
+
+        /* Education */
+        .edu-detail {
+            color: var(--soft);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <div>
+                <h1>Piyapong Wongfai</h1>
+                <p class="role">Full Stack Developer</p>
+                <ul class="contact">
+                    <li>+66 99 463 5362</li>
+                    <li><a href="mailto:piyapong.wongfai1@gmail.com">piyapong.wongfai1@gmail.com</a></li>
+                    <li><a href="https://github.com/Ballphantom">github.com/Ballphantom</a></li>
+                    <li>Lam Luk Ka, Pathum Thani, Thailand</li>
+                </ul>
+            </div>
+            <img class="photo" src="../images/profile/formal.jpg" alt="Piyapong Wongfai">
+        </header>
+
+        <section>
+            <h2>Profile</h2>
+            <p class="summary">Full stack developer with 3+ years of experience building web applications end to end,
+                from React and TypeScript interfaces to Node.js and Spring Boot back ends on MySQL, MongoDB and Oracle
+                Database. Has shipped an information management system for a state-owned enterprise, e-commerce and
+                lottery platforms, and airport Wi-Fi captive portals in Thailand and Laos. Cares about responsive,
+                user-friendly interfaces and maintainable code, and keeps learning alongside the team.</p>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+
+            <div class="job">
+                <div class="job-head">
+                    <p class="job-title">Junior Full Stack Developer <span class="org">· CT Software Co., Ltd.</span></p>
+                    <p class="date now">Oct 2025 – Present</p>
+                </div>
+                <ul class="points">
+                    <li>Develop and maintain web applications across the front end and back end.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head">
+                    <p class="job-title">Programmer <span class="org">· YIP IN TSOI &amp; Co., Ltd.</span></p>
+                    <p class="date">Oct 2024 – Sep 2025</p>
+                </div>
+                <ul class="points">
+                    <li>Built a web-based Information Management System (IMS) for a state-owned enterprise, replacing
+                        paper-based document management.</li>
+                    <li>Developed the front end in React and TypeScript and the back end in Spring Boot on Oracle
+                        Database.</li>
+                    <li>Delivered data entry, search and retrieval, and automated reporting that streamlined document
+                        handling and improved operational efficiency.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head">
+                    <p class="job-title">Full Stack Developer <span class="org">· Freelance</span></p>
+                    <p class="date">Oct 2022 – Oct 2024</p>
+                </div>
+                <ul class="points">
+                    <li><strong>Online lottery platforms (Thailand &amp; Laos):</strong> built front end and back end
+                        with Express, EJS, Bootstrap 5 and jQuery.</li>
+                    <li><strong>E-commerce website &amp; back office:</strong> built the storefront and management
+                        system with React, Express, Sequelize and MySQL, deployed with Docker.</li>
+                    <li><strong>Airport Wi-Fi captive portal (Laos):</strong> built the free Wi-Fi code authentication
+                        portal with Node.js, EJS and Tailwind CSS, plus a React and Express back office to manage it.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-head">
+                    <p class="job-title">Front-End Developer, Work-Integrated Learning <span class="org">· 20Scoops
+                            CNX</span></p>
+                    <p class="date">Oct 2022 – Feb 2024</p>
+                </div>
+                <ul class="points">
+                    <li>Completed a year-long work-integrated learning program, including a four-month cooperative
+                        education placement.</li>
+                    <li>Built interfaces with React, TypeScript and Tailwind CSS for a dental clinic booking system and a
+                        German scholarship website.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <dl class="skills">
+                <dt>Languages</dt>
+                <dd>JavaScript, TypeScript, Java, Python, C</dd>
+                <dt>Front end</dt>
+                <dd>React, Next.js, HTML, CSS, Tailwind CSS, Bootstrap 5, jQuery, AJAX, Axios, EJS, JSP</dd>
+                <dt>Back end</dt>
+                <dd>Node.js (Express, NestJS), Java (Spring Boot, Servlet), REST APIs, Oracle WebLogic</dd>
+                <dt>Databases</dt>
+                <dd>MySQL, MongoDB, Oracle Database, Sequelize</dd>
+                <dt>Tools</dt>
+                <dd>Git, GitHub, GitLab, Docker, phpMyAdmin, Figma</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="job-head">
+                <p class="job-title">Information and Communication Technology</p>
+            </div>
+            <p class="edu-detail">Major in Computer Engineering · GPA 3.12</p>
+        </section>
+    </div>
+</body>
+
+</html>
